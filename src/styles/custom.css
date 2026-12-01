@@ -1,0 +1,1078 @@
+/* Core Liquid Glass (from WordPress Elementor custom code snippet) */
+.liquid-glass {
+  backdrop-filter: url(#liquidGlass) blur(5px);
+  -webkit-backdrop-filter: url(#liquidGlass) blur(5px);
+  box-shadow: 0 30px 30px rgba(0, 0, 0, 0.1),
+    inset 0 0 20px rgba(0, 0, 0, 0.1),
+    inset 3px 3px 2px -2px rgba(255, 255, 255, 0.8),
+    inset -3px -3px 2px -2px rgba(255, 255, 255, 0.8) !important;
+}
+
+/* Ensure smooth Elementor entrance animations */
+.elementor-invisible {
+  visibility: hidden;
+}
+
+/* HFE Nav Menu dropdown & mobile toggle behavior (exact parity without jQuery) */
+.hfe-nav-menu__submenu-arrow .hfe-has-submenu .sub-arrow {
+  display: inline-flex;
+  align-items: center;
+  margin-left: 6px;
+}
+
+.hfe-nav-menu__submenu-arrow .hfe-has-submenu .sub-arrow svg {
+  width: 11px;
+  height: 11px;
+  fill: currentColor;
+  transition: transform 0.2s ease;
+}
+
+.hfe-nav-menu__submenu-arrow .hfe-has-submenu.sub-menu-open > .hfe-has-submenu-container .sub-arrow svg {
+  transform: rotate(180deg);
+}
+
+/* Desktop hover submenu visibility */
+@media (min-width: 1025px) {
+  .hfe-nav-menu__breakpoint-tablet .hfe-nav-menu__toggle {
+    display: none;
+  }
+
+  .hfe-nav-menu__breakpoint-tablet .hfe-nav-menu__layout-horizontal {
+    display: block;
+  }
+
+  .hfe-nav-menu__breakpoint-tablet .hfe-nav-menu__layout-horizontal .hfe-nav-menu {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+  }
+
+  .hfe-nav-menu__breakpoint-tablet .hfe-nav-menu__layout-horizontal li.menu-item-has-children {
+    position: relative;
+  }
+
+  .hfe-nav-menu__breakpoint-tablet .hfe-nav-menu__layout-horizontal li.menu-item-has-children > ul.sub-menu {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    z-index: 9999;
+    visibility: hidden;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(6px);
+    transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s ease;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .hfe-nav-menu__breakpoint-tablet .hfe-nav-menu__layout-horizontal li.menu-item-has-children:hover > ul.sub-menu,
+  .hfe-nav-menu__breakpoint-tablet .hfe-nav-menu__layout-horizontal li.menu-item-has-children:focus-within > ul.sub-menu,
+  .hfe-nav-menu__breakpoint-tablet .hfe-nav-menu__layout-horizontal li.menu-item-has-children.sub-menu-open > ul.sub-menu {
+    visibility: visible;
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateY(0);
+  }
+}
+
+/* Tablet & Mobile collapsible menu */
+@media (max-width: 1024px) {
+  .hfe-nav-menu__breakpoint-tablet .hfe-nav-menu__toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    width: fit-content;
+  }
+
+  .hfe-nav-menu__breakpoint-tablet .hfe-nav-menu-icon svg {
+    width: 24px;
+    height: 24px;
+    display: block;
+  }
+
+  .hfe-nav-menu__breakpoint-tablet nav.hfe-dropdown {
+    display: none;
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 100%;
+    width: 100vw;
+    margin-left: calc(50% - 50vw);
+    z-index: 9999;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.14);
+  }
+
+  .hfe-nav-menu__breakpoint-tablet nav.hfe-dropdown.menu-is-active {
+    display: block;
+    visibility: visible;
+    opacity: 1;
+    height: auto;
+  }
+
+  .hfe-nav-menu__breakpoint-tablet nav.hfe-dropdown ul.hfe-nav-menu {
+    display: flex;
+    flex-direction: column;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    visibility: visible;
+    opacity: 1;
+  }
+
+  .hfe-nav-menu__breakpoint-tablet nav.hfe-dropdown ul.sub-menu {
+    display: none;
+    position: static;
+    width: 100% !important;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    box-shadow: none;
+    height: 0;
+    visibility: hidden;
+    opacity: 0;
+  }
+
+  .hfe-nav-menu__breakpoint-tablet nav.hfe-dropdown li.sub-menu-open > ul.sub-menu {
+    display: block;
+    height: auto;
+    visibility: visible;
+    opacity: 1;
+  }
+}
+
+/* Elementor Gallery Grid (replaces e-gallery JS inline calculation with pure CSS grid) */
+.e-gallery-grid-react {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+
+@media (max-width: 1024px) {
+  .e-gallery-grid-react {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 767px) {
+  .e-gallery-grid-react {
+    grid-template-columns: repeat(1, 1fr);
+  }
+}
+
+.e-gallery-grid-react .elementor-gallery-item {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  aspect-ratio: 3 / 2;
+  cursor: pointer;
+  background: #f0f0f0;
+  border: 0;
+  padding: 0;
+  width: 100%;
+}
+
+.e-gallery-grid-react .elementor-gallery-item__image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background-size: cover;
+  background-position: center;
+  transition: transform 0.35s ease;
+}
+
+.e-gallery-grid-react .elementor-gallery-item:hover .elementor-gallery-item__image {
+  transform: scale(1.04);
+}
+
+.e-gallery-grid-react .elementor-gallery-item__overlay {
+  position: absolute;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.35);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.e-gallery-grid-react .elementor-gallery-item:hover .elementor-gallery-item__overlay {
+  opacity: 1;
+}
+
+/* Native <dialog> Gallery Lightbox (Modern Web Guidance) */
+dialog.gallery-lightbox-dialog {
+  border: none;
+  padding: 0;
+  background: transparent;
+  max-width: 92vw;
+  max-height: 92vh;
+  overflow: visible;
+  margin: auto;
+}
+
+dialog.gallery-lightbox-dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog.gallery-lightbox-dialog::backdrop {
+  background: rgba(0, 0, 0, 0.88);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+dialog.gallery-lightbox-dialog[open] {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.gallery-lightbox-inner {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.gallery-lightbox-img {
+  max-width: 86vw;
+  max-height: 80vh;
+  object-fit: contain;
+  border-radius: 4px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+  display: block;
+}
+
+.gallery-lightbox-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  color: #ffffff;
+  font-family: "Inter", sans-serif;
+  font-size: 14px;
+}
+
+.gallery-lightbox-btn {
+  background: rgba(255, 255, 255, 0.16);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 50%;
+  width: 42px;
+  height: 42px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 20px;
+  line-height: 1;
+  transition: background 0.2s ease;
+}
+
+.gallery-lightbox-btn:hover {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+.gallery-lightbox-nav {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* Elementor Progress Bar transition */
+.elementor-progress-bar {
+  transition: width 1.1s ease-out;
+}
+
+/* Elementor Form Feedback Messages */
+.elementor-form .elementor-message {
+  margin-top: 12px;
+  padding: 10px 14px;
+  border-radius: 4px;
+  font-family: "Inter", sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+  width: 100%;
+}
+
+.elementor-form .elementor-message-success {
+  background-color: #e8f5e9;
+  color: #1b5e20;
+  border: 1px solid #a5d6a7;
+}
+
+.elementor-form .elementor-message-danger {
+  background-color: #ffebee;
+  color: #b71c1c;
+  border: 1px solid #ef9a9a;
+}
+
+/* Swiper arrow sizing & flex-row width parity with Elementor Nested Carousel */
+.elementor-widget-n-carousel {
+  width: 100%;
+  min-width: 0;
+}
+
+.elementor-widget-n-carousel .e-n-carousel.swiper {
+  width: 100%;
+}
+
+.e-n-carousel .elementor-swiper-button {
+  cursor: pointer;
+  z-index: 10;
+}
+
+/* ==========================================================================
+   Header Pixel-Perfect Polish (exact design, refined spacing & alignment)
+   ========================================================================== */
+.elementor-18 {
+  position: relative;
+  z-index: 1000;
+}
+
+.elementor-18 .elementor-element-f7a6740 {
+  --padding-top: 8px;
+  --padding-bottom: 0px;
+}
+
+/* Top Blue Contact Bar */
+.elementor-18 .elementor-element-61f30ae {
+  --padding-top: 7px !important;
+  --padding-bottom: 7px !important;
+  --padding-left: 24px !important;
+  --padding-right: 24px !important;
+  --gap: 28px !important;
+  --column-gap: 28px !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  border-radius: 10px 10px 0 0 !important;
+}
+
+.elementor-18 .elementor-element-781a45f,
+.elementor-18 .elementor-element-ad5e07c,
+.elementor-18 .elementor-element-b54bfd6 {
+  --width: auto !important;
+  --margin-top: 0px !important;
+  --margin-bottom: 0px !important;
+  --margin-left: 0px !important;
+  --margin-right: 0px !important;
+  --padding-top: 0px !important;
+  --padding-bottom: 0px !important;
+  --padding-left: 0px !important;
+  --padding-right: 0px !important;
+  flex: 0 0 auto !important;
+  justify-content: center;
+}
+
+.elementor-18 .elementor-element-b54bfd6 {
+  margin-left: auto !important;
+}
+
+.elementor-18 .elementor-element-6b74acd .elementor-icon-box-wrapper,
+.elementor-18 .elementor-element-2eb7eb1 .elementor-icon-box-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.elementor-18 .elementor-element-6b74acd .elementor-icon,
+.elementor-18 .elementor-element-2eb7eb1 .elementor-icon {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  padding: 0 !important;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.elementor-18 .elementor-element-6b74acd .elementor-icon svg,
+.elementor-18 .elementor-element-2eb7eb1 .elementor-icon svg {
+  width: 14px !important;
+  height: 14px !important;
+  display: block;
+}
+
+.elementor-18 .elementor-element-6b74acd .elementor-icon-box-title,
+.elementor-18 .elementor-element-2eb7eb1 .elementor-icon-box-title {
+  margin: 0 !important;
+  line-height: 1.25 !important;
+  font-size: 13.5px !important;
+  font-weight: 500 !important;
+  letter-spacing: 0.01em;
+}
+
+/* Uniform Social Media Circles in Top Bar */
+.elementor-18 .elementor-element-7249b19 .ekit_social_media {
+  display: flex !important;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  margin: 0 !important;
+  padding: 0 !important;
+  list-style: none;
+}
+
+.elementor-18 .elementor-element-7249b19 .ekit_social_media > li {
+  display: inline-flex !important;
+  margin: 0 !important;
+}
+
+.elementor-18 .elementor-element-7249b19 .ekit_social_media > li > a {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 30px !important;
+  height: 30px !important;
+  padding: 0 !important;
+  line-height: 1 !important;
+  border-radius: 50% !important;
+  border: 1.5px solid rgba(255, 255, 255, 0.92) !important;
+  transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.elementor-18 .elementor-element-7249b19 .ekit_social_media > li > a:hover {
+  transform: translateY(-1px);
+  border-color: #ffffff !important;
+}
+
+.elementor-18 .elementor-element-7249b19 .ekit_social_media > li > a svg {
+  width: 13px !important;
+  height: 13px !important;
+  max-width: 13px !important;
+  display: block;
+}
+
+/* Main White/Light Header Row */
+.elementor-18 .elementor-element-2a3c82f {
+  --padding-top: 10px !important;
+  --padding-bottom: 10px !important;
+  --padding-left: 24px !important;
+  --padding-right: 24px !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  border-radius: 0 0 12px 12px !important;
+  box-shadow: 0 6px 24px rgba(2, 0, 42, 0.06) !important;
+  border: 1px solid rgba(11, 114, 185, 0.08);
+  border-top: none;
+}
+
+/* Logo column */
+.elementor-18 .elementor-element-8128a3e {
+  --width: auto !important;
+  --padding-top: 0px !important;
+  --padding-bottom: 0px !important;
+  --padding-left: 0px !important;
+  --padding-right: 0px !important;
+  flex: 0 0 auto !important;
+}
+
+.elementor-18 .elementor-element-9062fb8 .hfe-site-logo .hfe-site-logo-container img {
+  width: 82px !important;
+  height: auto !important;
+  display: block;
+  transition: transform 0.2s ease;
+}
+
+.elementor-18 .elementor-element-9062fb8 a:hover img {
+  transform: scale(1.02);
+}
+
+/* Navigation column */
+.elementor-18 .elementor-element-be0b486 {
+  --width: auto !important;
+  flex: 1 1 auto !important;
+  display: flex !important;
+  flex-direction: row !important;
+  justify-content: flex-end !important;
+  align-items: center !important;
+  --padding-top: 0px !important;
+  --padding-bottom: 0px !important;
+  --padding-left: 16px !important;
+  --padding-right: 48px !important;
+}
+
+.elementor-18 .elementor-element-377dacb {
+  width: auto !important;
+}
+
+.elementor-18 .elementor-element-377dacb > .elementor-widget-container {
+  margin: 0 !important;
+}
+
+@media (min-width: 1025px) {
+  .elementor-18 .elementor-element-377dacb .hfe-nav-menu {
+    background: transparent !important;
+    gap: 2px;
+    align-items: center;
+    justify-content: center !important;
+  }
+
+  .elementor-18 .elementor-element-377dacb .menu-item a.hfe-menu-item {
+    padding: 10px 15px !important;
+    font-size: 15px !important;
+    font-weight: 500 !important;
+    color: #02002a !important;
+    white-space: nowrap;
+    border-radius: 6px;
+    transition: color 0.18s ease, background-color 0.18s ease;
+  }
+
+  .elementor-18 .elementor-element-377dacb .menu-item a.hfe-menu-item:hover,
+  .elementor-18 .elementor-element-377dacb .menu-item.current-menu-item > a.hfe-menu-item,
+  .elementor-18 .elementor-element-377dacb .menu-item.current-menu-item > .hfe-has-submenu-container > a.hfe-menu-item {
+    color: #2879ff !important;
+    background-color: transparent;
+  }
+
+  .elementor-18 .elementor-element-377dacb .menu-item.current-menu-item > a.hfe-menu-item,
+  .elementor-18 .elementor-element-377dacb .menu-item.current-menu-item > .hfe-has-submenu-container > a.hfe-menu-item {
+    font-weight: 600 !important;
+  }
+
+  .elementor-18 .elementor-element-377dacb ul.sub-menu {
+    width: 240px !important;
+    border-radius: 10px !important;
+    padding: 6px !important;
+    background-color: #ffffff !important;
+    border: 1px solid rgba(2, 0, 42, 0.08) !important;
+    box-shadow: 0 14px 36px rgba(2, 0, 42, 0.12) !important;
+    margin-top: 6px !important;
+  }
+
+  .elementor-18 .elementor-element-377dacb .sub-menu li.menu-item {
+    border-bottom: none !important;
+  }
+
+  .elementor-18 .elementor-element-377dacb .sub-menu a.hfe-sub-menu-item {
+    padding: 10px 14px !important;
+    font-size: 14.5px !important;
+    font-weight: 500 !important;
+    border-radius: 7px;
+    color: #02002a !important;
+    transition: color 0.16s ease, background-color 0.16s ease;
+  }
+
+  .elementor-18 .elementor-element-377dacb .sub-menu a.hfe-sub-menu-item:hover,
+  .elementor-18 .elementor-element-377dacb .sub-menu a.hfe-sub-menu-item.hfe-sub-menu-item-active {
+    background-color: #f0f6ff !important;
+    color: #2879ff !important;
+  }
+}
+
+/* Right CTA column (Powered By M3 Graphics + 24/7 + Phone Pill) */
+.elementor-18 .elementor-element-b3d923d {
+  --width: auto !important;
+  flex: 0 0 auto !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-end !important;
+  justify-content: center !important;
+  gap: 6px !important;
+  --gap: 6px !important;
+  --row-gap: 6px !important;
+  --padding-top: 0px !important;
+  --padding-bottom: 0px !important;
+  --padding-left: 0px !important;
+  --padding-right: 0px !important;
+}
+
+.elementor-18 .elementor-element-a0677c3 {
+  --width: auto !important;
+  --margin-top: 0px !important;
+  --margin-bottom: 0px !important;
+  --padding-top: 0px !important;
+  --padding-bottom: 0px !important;
+  --padding-left: 0px !important;
+  --padding-right: 0px !important;
+}
+
+.elementor-18 .elementor-element-596c745 .elementor-icon-box-wrapper {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+}
+
+.elementor-18 .elementor-element-596c745 .elementor-icon-box-title {
+  margin: 0 !important;
+  line-height: 1.2 !important;
+}
+
+.elementor-18 .elementor-element-596c745 .elementor-icon-box-title,
+.elementor-18 .elementor-element-596c745 .elementor-icon-box-title a {
+  font-size: 15.5px !important;
+  font-weight: 800 !important;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+
+.elementor-18 .elementor-element-596c745 .elementor-icon {
+  font-size: 20px !important;
+  display: inline-flex;
+  align-items: center;
+  transition: transform 0.2s ease;
+}
+
+.elementor-18 .elementor-element-596c745:hover .elementor-icon {
+  transform: translateX(2px);
+}
+
+.elementor-18 .elementor-element-cbc4c40 {
+  --width: auto !important;
+  --margin-top: 0px !important;
+  --padding-top: 0px !important;
+  --padding-bottom: 0px !important;
+  --padding-left: 0px !important;
+  --padding-right: 0px !important;
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: flex-end !important;
+  gap: 12px !important;
+  flex-wrap: nowrap !important;
+}
+
+.elementor-18 .elementor-element-6fb2a44 {
+  width: auto !important;
+  flex: 0 0 auto !important;
+}
+
+.elementor-18 .elementor-element-6fb2a44 .elementor-heading-title {
+  font-size: 30px !important;
+  font-weight: 900 !important;
+  line-height: 1 !important;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+  margin: 0 !important;
+}
+
+.elementor-18 .elementor-element-ceb51fa {
+  width: auto !important;
+  flex: 0 0 auto !important;
+}
+
+.elementor-18 .elementor-element-ceb51fa .elementor-button {
+  font-size: 16.5px !important;
+  font-weight: 700 !important;
+  padding: 10px 20px !important;
+  line-height: 1.2 !important;
+  white-space: nowrap;
+  border-radius: 50px !important;
+  box-shadow: 0 4px 12px rgba(11, 114, 185, 0.26);
+  transition: background-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.elementor-18 .elementor-element-ceb51fa .elementor-button:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(16, 62, 78, 0.3);
+}
+
+.elementor-18 .elementor-element-ceb51fa .elementor-button-content-wrapper {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+}
+
+.elementor-18 .elementor-element-ceb51fa .elementor-button-icon svg {
+  width: 15px !important;
+  height: 15px !important;
+  display: block;
+}
+
+/* Tablet & Mobile Header (<= 1024px) — Crisp, zero clipping, zero negative-margin overlap */
+@media (max-width: 1024px) {
+  .elementor-18 .elementor-element-f7a6740,
+  .elementor-18 .elementor-element-b1164ea {
+    --padding-left: 8px !important;
+    --padding-right: 8px !important;
+  }
+
+  .elementor-18 .elementor-element-61f30ae {
+    --width: 100% !important;
+    --padding-top: 8px !important;
+    --padding-bottom: 8px !important;
+    --padding-left: 12px !important;
+    --padding-right: 12px !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    --gap: 6px !important;
+    --row-gap: 6px !important;
+    gap: 6px !important;
+  }
+
+  .elementor-18 .elementor-element-781a45f,
+  .elementor-18 .elementor-element-ad5e07c,
+  .elementor-18 .elementor-element-b54bfd6 {
+    --width: auto !important;
+    width: auto !important;
+    max-width: 100%;
+    margin: 0 !important;
+    flex: 0 0 auto !important;
+  }
+
+  .elementor-18 .elementor-element-6b74acd .elementor-icon-box-title,
+  .elementor-18 .elementor-element-2eb7eb1 .elementor-icon-box-title {
+    font-size: 12.5px !important;
+  }
+
+  .elementor-18 .elementor-element-6b74acd .elementor-icon,
+  .elementor-18 .elementor-element-2eb7eb1 .elementor-icon {
+    width: 24px !important;
+    height: 24px !important;
+  }
+
+  .elementor-18 .elementor-element-6b74acd .elementor-icon svg,
+  .elementor-18 .elementor-element-2eb7eb1 .elementor-icon svg {
+    width: 11px !important;
+    height: 11px !important;
+  }
+
+  .elementor-18 .elementor-element-7249b19 .ekit_social_media {
+    justify-content: center;
+  }
+
+  .elementor-18 .elementor-element-2a3c82f {
+    --width: 100% !important;
+    --padding-top: 10px !important;
+    --padding-bottom: 12px !important;
+    --padding-left: 14px !important;
+    --padding-right: 14px !important;
+    flex-direction: row !important;
+    flex-wrap: wrap !important;
+    row-gap: 10px !important;
+    column-gap: 8px !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+  }
+
+  .elementor-18 .elementor-element-8128a3e {
+    order: 1;
+    width: auto !important;
+    --width: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  .elementor-18 .elementor-element-9062fb8 .hfe-site-logo .hfe-site-logo-container img {
+    width: 64px !important;
+  }
+
+  .elementor-18 .elementor-element-de38a52 {
+    order: 2;
+    width: auto !important;
+    --width: auto !important;
+    flex: 0 1 auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    --margin-top: 0px !important;
+    --margin-bottom: 0px !important;
+    --margin-left: 0px !important;
+    --margin-right: 0px !important;
+    --padding-top: 0px !important;
+    --padding-bottom: 0px !important;
+    --padding-left: 0px !important;
+    --padding-right: 0px !important;
+  }
+
+  .elementor-18 .elementor-element-5d742b8 {
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  .elementor-18 .elementor-element-5d742b8 img {
+    max-height: 48px !important;
+    width: auto !important;
+    display: block;
+  }
+
+  .elementor-18 .elementor-element-be0b486 {
+    order: 3;
+    width: auto !important;
+    --width: auto !important;
+    flex: 0 0 auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    --margin-top: 0px !important;
+    --margin-bottom: 0px !important;
+    --margin-left: 0px !important;
+    --margin-right: 0px !important;
+    --padding-left: 0px !important;
+    --padding-right: 0px !important;
+  }
+
+  .elementor-18 .elementor-element-377dacb {
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  .elementor-18 .elementor-element-377dacb > .elementor-widget-container {
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  .elementor-18 .elementor-element-377dacb .hfe-nav-menu__toggle {
+    display: flex !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    align-items: center;
+    justify-content: center;
+    padding: 8px !important;
+    border-radius: 8px;
+    background-color: rgba(40, 121, 255, 0.08);
+    transition: background-color 0.2s ease;
+  }
+
+  .elementor-18 .elementor-element-377dacb .hfe-nav-menu__toggle:hover {
+    background-color: rgba(40, 121, 255, 0.16);
+  }
+
+  .elementor-18 .elementor-element-377dacb nav.hfe-dropdown {
+    border-radius: 0 0 12px 12px;
+    border-top: 1px solid #e6ebf5;
+  }
+
+  .elementor-18 .elementor-element-b3d923d {
+    order: 4;
+    width: 100% !important;
+    flex: 1 0 100% !important;
+    align-items: center !important;
+    margin: 0 !important;
+    --margin-top: 0px !important;
+    --margin-bottom: 0px !important;
+    padding-top: 8px !important;
+    border-top: 1px solid rgba(11, 114, 185, 0.1);
+  }
+
+  .elementor-18 .elementor-element-d4c00ce {
+    display: none !important;
+  }
+
+  .elementor-18 .elementor-element-596c745 .elementor-icon-box-title,
+  .elementor-18 .elementor-element-596c745 .elementor-icon-box-title a {
+    font-size: 14px !important;
+  }
+
+  .elementor-18 .elementor-element-cbc4c40 {
+    justify-content: center !important;
+    width: 100% !important;
+    gap: 10px !important;
+  }
+
+  .elementor-18 .elementor-element-6fb2a44 .elementor-heading-title {
+    font-size: 24px !important;
+  }
+
+  .elementor-18 .elementor-element-ceb51fa .elementor-button {
+    font-size: 15px !important;
+    padding: 9px 18px !important;
+  }
+}
+
+/* ==========================================================================
+   Full-Site Responsive Polish (Mobile 320px+, Tablet 768px-1024px, Desktop)
+   ========================================================================== */
+
+/* Universal overflow protection for long emails, URLs, images & iframes */
+.elementor-icon-box-content,
+.elementor-icon-box-title,
+.elementor-icon-box-description,
+.elementor-widget-text-editor {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.elementor-widget-image img {
+  max-width: 100%;
+  height: auto;
+}
+
+.elementor-widget-google_maps,
+.elementor-widget-google_maps .elementor-custom-embed,
+.elementor-widget-google_maps iframe {
+  width: 100% !important;
+  max-width: 100% !important;
+}
+
+/* Tablet & Mobile (<= 1024px) */
+@media (max-width: 1024px) {
+  /* Hide decorative absolute faucet offset outside mobile/tablet bounds */
+  .elementor-14 .elementor-element-11c76c0 {
+    display: none !important;
+  }
+
+  /* Footer: clean 2x2 grid on tablet (768px - 1024px) so columns never overlap */
+  .elementor-19 .elementor-element-ec14039 {
+    flex-wrap: wrap !important;
+    row-gap: 28px !important;
+    column-gap: 24px !important;
+    --padding-left: 24px !important;
+    --padding-right: 24px !important;
+  }
+
+  .elementor-19 .elementor-element-04db624,
+  .elementor-19 .elementor-element-2865ac5,
+  .elementor-19 .elementor-element-e709dc4,
+  .elementor-19 .elementor-element-4697f8b {
+    --width: calc(50% - 12px) !important;
+    width: calc(50% - 12px) !important;
+    flex: 0 0 calc(50% - 12px) !important;
+  }
+
+  .elementor-19 .elementor-element-013aba5 .elementor-grid {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    gap: 12px !important;
+    justify-content: flex-start !important;
+  }
+
+  /* Contact Us: stack form & info cards below 960px so Email card never overflows */
+  .elementor-136 .elementor-element-385b9e5 {
+    flex-direction: column !important;
+    --flex-direction: column !important;
+    gap: 24px !important;
+  }
+
+  .elementor-136 .elementor-element-5bc0f64,
+  .elementor-136 .elementor-element-126dc47 {
+    --width: 100% !important;
+    width: 100% !important;
+    flex: 1 1 100% !important;
+  }
+
+  /* Home Request a Quote 2-column section stacks cleanly on tablet */
+  .elementor-14 .elementor-element-4e01c7a,
+  .elementor-14 .elementor-element-b11c328 {
+    --width: 100% !important;
+    width: 100% !important;
+  }
+}
+
+/* Mobile (<= 767px) */
+@media (max-width: 767px) {
+  /* Fix Home 24/7 QR badge negative margin overlap on mobile */
+  .elementor-14 .elementor-element-925af34 {
+    margin: 12px auto 0 auto !important;
+    text-align: center !important;
+  }
+
+  .elementor-14 .elementor-element-925af34 img {
+    width: 65% !important;
+    max-width: 240px !important;
+  }
+
+  .elementor-14 .elementor-element-45350b7 {
+    --padding-top: 10px !important;
+    --padding-bottom: 16px !important;
+  }
+
+  /* Inner page hero banners: balanced vertical padding on mobile */
+  .elementor-128 .elementor-element-4f482b6f,
+  .elementor-132 .elementor-element-4a5cd42,
+  .elementor-134 .elementor-element-3a8e5781,
+  .elementor-136 .elementor-element-30659348,
+  .elementor-1236 .elementor-element-4ebfb46d,
+  .elementor-1238 .elementor-element-523325c7,
+  .elementor-1240 .elementor-element-27e8d6a6,
+  .elementor-1242 .elementor-element-5b092b9e,
+  .elementor-1389 .elementor-element-3385dc92 {
+    --padding-top: 56px !important;
+    --padding-bottom: 56px !important;
+    --padding-left: 16px !important;
+    --padding-right: 16px !important;
+  }
+
+  .elementor-widget-theme-site-title .elementor-heading-title,
+  .elementor-widget-page-title .elementor-heading-title {
+    font-size: 24px !important;
+    line-height: 1.25 !important;
+  }
+
+  /* Forms: stack 2-column inputs to 1 column & prevent iOS auto-zoom */
+  .elementor-form .elementor-form-fields-wrapper .elementor-col-50 {
+    width: 100% !important;
+  }
+
+  .elementor-form .elementor-field-textual {
+    font-size: 16px !important;
+  }
+
+  .elementor-form .e-form__buttons,
+  .elementor-form .e-form__buttons button {
+    width: 100% !important;
+  }
+
+  /* Footer: clean single-column stack & readable copyright on phones */
+  .elementor-19 .elementor-element-ec14039 {
+    flex-direction: column !important;
+    --flex-direction: column !important;
+    --padding-left: 18px !important;
+    --padding-right: 18px !important;
+    --padding-top: 28px !important;
+    --padding-bottom: 24px !important;
+    gap: 24px !important;
+  }
+
+  .elementor-19 .elementor-element-04db624,
+  .elementor-19 .elementor-element-2865ac5,
+  .elementor-19 .elementor-element-e709dc4,
+  .elementor-19 .elementor-element-4697f8b {
+    --width: 100% !important;
+    width: 100% !important;
+    flex: 1 1 100% !important;
+  }
+
+  .elementor-19 .elementor-element-403ac12 .elementor-icon-list-items {
+    justify-content: center !important;
+    row-gap: 8px !important;
+    column-gap: 14px !important;
+  }
+
+  .elementor-19 .elementor-element-38184d4 .hfe-copyright-wrapper,
+  .elementor-19 .elementor-element-38184d4 .hfe-copyright-wrapper a {
+    font-size: 12px !important;
+    line-height: 1.5 !important;
+  }
+
+  .elementor-19 .elementor-element-aa9c903 {
+    --padding-top: 10px !important;
+    --padding-bottom: 10px !important;
+    --padding-left: 14px !important;
+    --padding-right: 14px !important;
+  }
+}
+
+/* Compact Phones (<= 420px) */
+@media (max-width: 420px) {
+  .elementor-18 .elementor-element-9062fb8 .hfe-site-logo .hfe-site-logo-container img {
+    width: 54px !important;
+  }
+
+  .elementor-18 .elementor-element-5d742b8 img {
+    max-height: 40px !important;
+  }
+
+  .elementor-18 .elementor-element-6fb2a44 .elementor-heading-title {
+    font-size: 20px !important;
+  }
+
+  .elementor-18 .elementor-element-ceb51fa .elementor-button {
+    font-size: 13.5px !important;
+    padding: 8px 14px !important;
+  }
+
+  .elementor-18 .elementor-element-6b74acd .elementor-icon-box-title,
+  .elementor-18 .elementor-element-2eb7eb1 .elementor-icon-box-title {
+    font-size: 11.5px !important;
+  }
+}
+
+/* Prevent horizontal scrollbar from animations & floating decorative elements */
+html, body, #root {
+  overflow-x: clip;
+  max-width: 100%;
+}
